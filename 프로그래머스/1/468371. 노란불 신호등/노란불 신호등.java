@@ -2,13 +2,13 @@ class Solution {
     public int solution(int[][] signals) {
         int[] colors = new int[signals.length];
         int[] counts = new int[signals.length];
-        int tmp = 1;
+        int lcm = 1;
         for(int i=0;i<signals.length;i++) {
             colors[i] = 0;
             counts[i] = signals[i][0];
-            tmp *= signals[i][0] + signals[i][1] + signals[i][2];
+            lcm = lcm(lcm, signals[i][0] + signals[i][1] + signals[i][2]);
         }
-        for(int i=1;i<=tmp;i++) {
+        for(int i=1;i<=lcm;i++) {
             for(int j=0;j<signals.length;j++) {
                 counts[j]--;
                 if (counts[j] == 0) {
@@ -31,5 +31,13 @@ class Solution {
             }
         }
         return -1;
+    }
+    
+    private int gcd(int a, int b) {
+        return b == 0 ? a : gcd(b, a%b);
+    }
+    
+    private int lcm(int a, int b) {
+        return a / gcd(a, b) * b;
     }
 }
